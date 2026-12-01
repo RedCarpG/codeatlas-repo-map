@@ -2,6 +2,8 @@
 
 一眼看清你本机的几个仓库：**谁依赖谁**、**哪里落后了**、**每个仓库现在什么状态**。
 
+在线演示：<https://redcarpg.github.io/codeatlas-repo-map/>（`codeatlas serve` 的网页，仓库都是造出来的假仓库，不用装任何东西）。
+
 - 不依赖任何别的应用：一个命令行（`codeatlas`），以后加一个本机网页界面。
 - 只读：只读文件、跑只读的 git 命令（看远端时 `git fetch`，只拉不推）。
 - 关系由程序从仓库里现有的文件扫出来（`package.json`、复制文件时留的 `SOURCE.json`、配置里的路径、文档里的链接……），项目特有的关系由项目自己在 `.codeatlas.json` 里声明；每一条都能指回出处，AI 只负责解释，不凭空画图。
@@ -54,7 +56,7 @@ console.log(renderDepsText(await scanDeps(findRepos(["path/to/repos"]))));
 - `computeImpact(repos, target, { snapshot })`、`checkDocs(repos, { snapshot })`：给一份 `scanDeps` 已经扫好的快照（不带 focus），就不重扫依赖，只补读要的文件；结果和不给一样。
 - `renderDepsSvg`、`renderImpactSvg` 出的图里，每个仓库节点带 `data-repo="<名字>"`，用的应用能按它高亮（`repoIds: false` 不加）。别的文件是内部的，随时会改。装上包也带命令行：`npx codeatlas status <文件夹…>`。
 
-开发：`npm run build` 编到 `dist/`；`npm run pack` 编好再打 tgz。
+开发：`npm run build` 编到 `dist/`；`npm run pack` 编好再打 tgz。在线演示：`node scripts/demo/build.ts` 造假仓库、录下网页要的数据，出静态站点到 `site/`（不进 git）；推 `DEV` 时 `.github/workflows/pages.yml` 发到 GitHub Pages。
 
 更多命令见 `docs/next-steps.md` 的进度。设计在 `docs/design.md`。
 
