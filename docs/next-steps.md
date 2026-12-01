@@ -15,6 +15,7 @@
 | 3a：`serve` 本机网页 | 做完（`feature/serve`）：`src/serve/`（服务、整理 JSON、`~/.codeatlas/config.json`）、`web/`（静态页面，不加框架）。三种 SVG 加了可选的 `ids`（`data-repo`、`data-branch`、`data-from`/`data-to`/`data-kind`，给页面高亮；不开输出不变）。窄屏时图在自己的框里左右划 |
 | 3b：库接口、编成 JS、出包；副本落后只数被复制的文件 | 做完（`feature/package`）。`src/index.ts` 导出 10 个函数和类型（名字由 `test/index.test.ts` 锁住）；`npm run build` 用 `tsc` 的 `rewriteRelativeImportExtensions` 编到 `dist/`；`npm run pack` 出 `codeatlas-<版本>.tgz`，`test/pack.test.ts` 装上验证 import 和 `npx codeatlas`。copy 落后改成只数副本里有的文件：「N 个文件改过（M 个提交）」。打 tag、建 Release 留给用户在本机做 |
 | 5a：核对手画结构图 `docs`；库接口小改进；版本 0.3.0 | 做完（`feature/docs-check`）：`src/docs/`（纯函数 `check.ts`、读文件的 `collect.ts`）、`src/render/docs-text.ts`、`src/commands/docs.ts`；四种过时见设计 §10 第 5 步。库接口加 `checkDocs`、`renderDocsText`；`renderDepsSvg`、`renderImpactSvg` 仓库节点默认带 `data-repo`；`computeImpact` 能接扫好的快照。`.codeatlas.json` 没有 `rules` 不再算错（可以只写 `docs`）。管理会话对着真仓库跑后收紧了路径（后缀对得上、别的仓库里有、`.gitignore` 挡的都不报），加了 `.codeatlas.json` 的 `versions` 和内置的「API 版本」 |
+| 在线演示（GitHub Pages） | 做完（`feature/pages-demo`）：`scripts/demo/repos.ts` 造 8 个假仓库（作者、时间固定），`build.ts` 调 `src/serve/load.ts` 录现状、依赖、文件夹和 5 个影响面查询到 `site/api/`，`demo-api.js` 拦下页面的 `/api/...`；`pages.yml` 推 `DEV` 时发布。要在仓库设置里把 Pages 的 Source 选成 GitHub Actions |
 | 4、5b（agent 用的 skill） | 没开 |
 
 ## 派开发会话时写进简报的
