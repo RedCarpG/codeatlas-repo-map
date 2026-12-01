@@ -1,0 +1,41 @@
+{
+  "name": "codeatlas",
+  "version": "0.3.0",
+  "private": true,
+  "description": "CodeAtlas: see how your local repos depend on each other, and where each one stands",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "codeatlas": "dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "web/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "atlas": "node src/cli.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "pack": "npm run build && npm pack",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CodeAtlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <strong class="brand">CodeAtlas</strong>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="status">现状<span class="badge" hidden></span></button>
+    <button role="tab" data-view="deps">依赖<span class="badge" hidden></span></button>
+    <button role="tab" data-view="impact">影响</button>
+  </nav>
+  <span class="grow"></span>
+  <button id="fetch" class="act" title="git fetch：只拉不推">拉取</button>
+  <button id="folders-btn" class="act" aria-expanded="false">文件夹</button>
+</header>
+
+<section id="folders" class="panel" hidden>
+  <ul id="folder-list"></ul>
+  <form id="folder-form">
+    <input id="folder-input" placeholder="加一个文件夹的路径" autocomplete="off" spellcheck="false">
+    <button>加</button>
+  </form>
+  <p id="folder-msg" class="sub"></p>
+</section>
+
+<main>
+  <form id="impact-form" class="ask" hidden>
+    <input id="impact-input" placeholder="改哪个？文件名、仓库/路径、仓库名或名字" autocomplete="off" spellcheck="false">
+    <button>看影响</button>
+  </form>
+  <p id="headline" class="headline" aria-live="polite"></p>
+  <div id="body" class="body">
+    <ul id="items" class="items"></ul>
+    <figure id="fig" class="fig"></figure>
+  </div>
+  <details id="ok" class="fold" hidden><summary></summary><ul></ul></details>
+  <details id="notes" class="fold" hidden><summary>说明</summary><ul></ul></details>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
