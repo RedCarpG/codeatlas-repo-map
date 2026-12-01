@@ -71,7 +71,7 @@ export async function buildSite(outDir: string): Promise<{ files: string[] }> {
     const banner =
       `<p class="demo-note">演示：仓库都是假的 · <a href="${REPO_URL}">GitHub</a></p>\n` +
       `<style>.demo-note{margin:0;padding:4px 16px;font-size:12px;color:var(--sub);background:var(--soft);border-bottom:1px solid var(--line);overflow-wrap:anywhere}.demo-note a{color:var(--accent)}</style>\n`;
-    const patched = html.replace("<body>\n", `<body>\n${banner}`).replace('<script src="app.js"></script>', '<script src="demo-api.js"></script>\n<script src="app.js"></script>');
+    const patched = html.replace(/<body>\r?\n/, (m) => `${m}${banner}`).replace('<script src="app.js"></script>', '<script src="demo-api.js"></script>\n<script src="app.js"></script>');
     if (patched === html || !patched.includes("demo-api.js") || !patched.includes("demo-note")) throw new Error("web/index.html 变了：没找到插提示和 demo-api.js 的位置");
     writeFileSync(index, patched);
     writeFileSync(join(outDir, ".nojekyll"), "");
