@@ -4,6 +4,7 @@
 import { existsSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import type { GitRunner } from "../git.ts";
+import { canonicalKey } from "../paths.ts";
 import { fallbackNote, readIntegration } from "../integration.ts";
 import type { RepoDir } from "../workspace.ts";
 import { type GhResult, type GhRunner, listPrs } from "./gh.ts";
@@ -174,7 +175,8 @@ export async function collectAll(repos: RepoDir[], opts: CollectOptions): Promis
   const byCommon = new Map<string, string>();
   for (const r of repos) {
     const c = (await tryGit(opts.git, r.path, ["rev-parse", "--git-common-dir"]))?.trim();
-    const key = c ? resolve(r.path, c) : resolve(r.path);
+    // git 给的路径和我们手上的写法可能不一样（Windows：大小写、/ 和 \、短名），比较前统一。
+    const key = canonicalKey(c ? resolve(r.path, c) : r.path);
     const first = byCommon.get(key);
     if (first) notes.push(`${r.name} 是 ${first} 的工作树，合在一起看`);
     else {

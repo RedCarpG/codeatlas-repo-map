@@ -2,8 +2,12 @@
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { devNull, tmpdir } from "node:os";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+
+// 不读本机的全局 git 配置：指向一个空的临时文件（Windows 的 git 不认 /dev/null 和 \\.\nul）。
+const EMPTY_GITCONFIG = join(mkdtempSync(join(tmpdir(), "codeatlas-gitconfig-")), "gitconfig");
+writeFileSync(EMPTY_GITCONFIG, "");
 
 const ENV = {
   ...process.env,
@@ -12,7 +16,7 @@ const ENV = {
   GIT_COMMITTER_NAME: "Test",
   GIT_COMMITTER_EMAIL: "test@example.invalid",
   GIT_CONFIG_NOSYSTEM: "1",
-  GIT_CONFIG_GLOBAL: devNull,
+  GIT_CONFIG_GLOBAL: EMPTY_GITCONFIG,
 };
 
 export function git(cwd: string, ...args: string[]): string {

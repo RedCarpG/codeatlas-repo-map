@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
+import { samePath } from "../paths.ts";
 
 export function configPath(home: string = homedir()): string {
   return join(home, ".codeatlas", "config.json");
@@ -61,6 +62,5 @@ export function checkFolder(input: string, base = process.cwd()): string | { pat
 
 /** 同一个文件夹只留一个（Windows 上不分大小写）。 */
 export function sameFolder(a: string, b: string, win = process.platform === "win32"): boolean {
-  const n = (s: string) => resolve(s).replace(/[\\/]+$/, "");
-  return win ? n(a).toLowerCase() === n(b).toLowerCase() : n(a) === n(b);
+  return samePath(resolve(a), resolve(b), win);
 }
