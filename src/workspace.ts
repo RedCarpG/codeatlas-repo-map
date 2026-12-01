@@ -2,6 +2,7 @@
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
+import { canonicalKey } from "./paths.ts";
 
 export interface RepoDir {
   /** 文件夹名，用作仓库的短名字（同名的后面加 #2）。 */
@@ -40,8 +41,16 @@ export function findRepos(roots: string[], depth = 2): RepoDir[] {
     }
   };
   for (const r of roots) walk(resolve(r), depth);
+  // 同一个文件夹换个写法给了两次（Windows 上大小写、/ 和 \ 不同）只算一次。
+  const keys = new Set<string>();
+  const distinct = found.filter((p) => {
+    const k = canonicalKey(p);
+    if (keys.has(k)) return false;
+    keys.add(k);
+    return true;
+  });
   const seen = new Map<string, number>();
-  return [...new Set(found)].map((path) => {
+  return distinct.map((path) => {
     const base = basename(path);
     const n = (seen.get(base) ?? 0) + 1;
     seen.set(base, n);
